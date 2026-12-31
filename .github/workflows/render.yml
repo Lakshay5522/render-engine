@@ -1,0 +1,23 @@
+name: render-microwave-castle
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install dependencies
+        run: npm ci
+      - name: Render the video
+        run: npx remotion render src/index.ts Final out/microwave-castle.mp4 --props=projects/microwave-castle/final.json --gl=swangle --crf=16 --concurrency=4 --timeout=180000
+      - name: Upload the video
+        uses: actions/upload-artifact@v4
+        with:
+          name: microwave-castle
+          path: out/microwave-castle.mp4
