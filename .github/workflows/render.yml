@@ -9,6 +9,10 @@ jobs:
   render:
     runs-on: ubuntu-latest
     timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        frames: ["0-589", "590-1178", "1179-1767", "1768-2357"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -16,10 +20,31 @@ jobs:
           node-version: "20"
       - name: Install dependencies
         run: npm ci
-      - name: Render the video
-        run: npx remotion render src/index.ts Final out/microwave-castle.mp4 --props=projects/microwave-castle/final.json --gl=swangle --crf=16 --concurrency=4 --timeout=180000
+      - name: Render frames ${{ matrix.frames }}
+        run: npx remotion render src/index.ts Final out/part-${{ matrix.frames }}.mp4 --props=projects/microwave-castle/final.json --gl=swangle --crf=16 --concurrency=4 --timeout=180000 --frames=${{ matrix.frames }} --muted
+      - name: Upload part
+        uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.frames }}
+          path: out/part-${{ matrix.frames }}.mp4
+
+  join:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+      - name: Join the parts and add the mixed audio
+        run: |
+          ls -R parts
+          ffmpeg -y -i parts/part-0-589/part-0-589.mp4 -i parts/part-590-1178/part-590-1178.mp4 -i parts/part-1179-1767/part-1179-1767.mp4 -i parts/part-1768-2357/part-1768-2357.mp4 -filter_complex "[0:v][1:v][2:v][3:v]concat=n=4:v=1[v]" -map "[v]" -an out_video.mp4
+          ffmpeg -y -i out_video.mp4 -i public/audio/microwave-castle.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k microwave-castle.mp4
+          ls -la microwave-castle.mp4
       - name: Upload the video
         uses: actions/upload-artifact@v4
         with:
           name: microwave-castle
-          path: out/microwave-castle.mp4
+          path: microwave-castle.mp4
