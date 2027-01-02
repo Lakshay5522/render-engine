@@ -257,7 +257,7 @@
   "line": "Every button.",
   "look": "INTERIOR_NEUTRAL",
   "set": "kitchen",
-  "camera": "close-up, push-in 14 %"
+  "camera": "close-up, push-in 15 %"
  },
  {
   "n": 27,
@@ -597,7 +597,7 @@
   "line": "Then it turned around.",
   "look": "NIGHT_EMBER",
   "set": "nightField",
-  "camera": "close-up, push-in 10 %"
+  "camera": "close-up, push-in 14 %"
  },
  {
   "n": 61,
@@ -617,7 +617,7 @@
   "line": "Then another.",
   "look": "NIGHT_EMBER",
   "set": "nightField",
-  "camera": "close-up, push-in 12 %"
+  "camera": "close-up, push-in 14 %"
  },
  {
   "n": 63,

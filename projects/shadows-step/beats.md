@@ -29,7 +29,7 @@
 | 23 | 43.43 | 2.77 | Everything I ever found went in the box. | kitchen | INTERIOR_NEUTRAL | me [neutralTalk] | props | close-up | pop_soft |
 | 24 | 46.20 | 1.20 | Every marble. | kitchen | INTERIOR_NEUTRAL | me [neutralTalk] | props | close-up, push-in 15 % | pop_b |
 | 25 | 47.40 | 0.90 | Every wrapper. | kitchen | INTERIOR_NEUTRAL | me [neutralTalk] | props | close-up | pop_c |
-| 26 | 48.30 | 0.97 | Every button. | kitchen | INTERIOR_NEUTRAL | me [neutralTalk] | props | close-up, push-in 14 % | pop_soft |
+| 26 | 48.30 | 0.97 | Every button. | kitchen | INTERIOR_NEUTRAL | me [neutralTalk] | props | close-up, push-in 15 % | pop_soft |
 | 27 | 49.27 | 2.07 | I never lost a thing in my life. | kitchen | INTERIOR_NEUTRAL | me [smug → bigHappy] | — | close-up, whip-in, push-in 65 % | hit |
 | 28 | 51.33 | 1.40 | Then came the Shadow Night. | nightField | DUSK_MAGENTA | me [neutralTalk → worried] | 18 water crowd, 12 fire crowd, props | medium, whip-in, push-in 52 % | hit, transition |
 | 29 | 52.73 | 2.87 | Once a year, the moon comes down low, and | nightField | DUSK_MAGENTA | — | props | very wide, push-in 13 %, rising | whoosh_short |
@@ -63,9 +63,9 @@
 | 57 | 110.10 | 1.07 | Every button. | nightField | NIGHT_EMBER | me [neutralTalk] | props | close-up | pop_soft |
 | 58 | 111.17 | 1.57 | I threw them all on the ground. | nightField | NIGHT_EMBER | me [neutralTalk → bigHappy] (castForward) | props | medium, whip-in, push-in 71 % | hit |
 | 59 | 112.73 | 1.33 | And my shadow stopped. | nightField | NIGHT_EMBER | me [blank] | props | close-up | pop_soft_in |
-| 60 | 114.07 | 1.20 | Then it turned around. | nightField | NIGHT_EMBER | me [blank] | props | close-up, push-in 10 % | hit |
+| 60 | 114.07 | 1.20 | Then it turned around. | nightField | NIGHT_EMBER | me [blank] | props | close-up, push-in 14 % | hit |
 | 61 | 115.27 | 1.57 | It took one step toward me. | nightField | NIGHT_EMBER | me [blank → worried] | props | close-up | — |
-| 62 | 116.83 | 0.77 | Then another. | nightField | NIGHT_EMBER | me [worried] | props | close-up, push-in 12 % | — |
+| 62 | 116.83 | 0.77 | Then another. | nightField | NIGHT_EMBER | me [worried] | props | close-up, push-in 14 % | — |
 | 63 | 117.60 | 3.07 | When it reached my feet, it put something in my hand. | nightField | NIGHT_EMBER | me [worried → bigHappy] | props | medium, whip-in, push-in 61 % | — |
 | 64 | 120.67 | 0.87 | A paper star. | nightField | NIGHT_EMBER | me [bigHappy] | props | close-up, push-in 9 % | pop_b |
 | 65 | 121.53 | 2.77 | Grandma folded it for me the year she went away. | kitchen | INTERIOR_NEUTRAL | grandma [dotSmile → happyArcs]; me [bigHappy] | props | medium, push-in 16 % | whoosh_short |

@@ -254,11 +254,11 @@ S("marble", 142, "kitchen", [A("me", -3.2, -3.2, 18, "neutralTalk", talk=False)]
   vfx=[props(*MARBLE(-5.8, 1.95, -3.2))], sfx=[{"type": "pop_b", "at": 0}])
 
 S("wrapper", 144, "kitchen", [A("me", -3.2, -3.2, 18, "neutralTalk", talk=False)],
-  cam([-5.3, 2.0, -3.0], [-2.8, 2.8, 0.6], push=0.06, fov=40),
+  cam([-5.8, 2.0, -3.2], [-3.2, 2.8, 0.4], push=0.06, fov=40),
   vfx=[props(*WRAPPER(-5.3, 1.92, -3.0))], sfx=[{"type": "pop_c", "at": 0}])
 
 S("button", 146, "kitchen", [A("me", -3.2, -3.2, 18, "neutralTalk", talk=False)],
-  cam([-5.9, 2.0, -3.5], [-3.4, 2.8, 0.2], push=0.06, fov=40),
+  cam([-5.8, 2.0, -3.2], [-3.2, 2.8, 0.4], push=0.06, fov=40),
   vfx=[props(*BUTTON(-5.9, 1.92, -3.5))], sfx=[{"type": "pop_soft", "at": 0}])
 
 S("never_lost", 148, "kitchen", [A("me", -3.2, -3.2, 18, "smug", faces=[(152, "bigHappy")])],
@@ -330,7 +330,7 @@ S("stood_on", 216, "night",
   vfx=[props(*SHADOW(2.4, -2.8), *SHADOW(-1.2, -2.6))])
 
 S("stepped_anyway", 224, "night", [A("bittu", 2.4, -3.4, -16, "hollowShock")],
-  cam([2.4, 1.8, -2.6], [4.6, 4.0, 4.6], push=0.1),
+  cam([2.4, 0.5, -3.9], [5.6, 3.2, -0.6], push=0.1),
   vfx=[props(*SHADOW(2.4, -3.9))], sound="hit")
 
 S("bittu_rock", 228, "night",
@@ -339,7 +339,7 @@ S("bittu_rock", 228, "night",
   vfx=[props(*ROCK(2.4, -1.8), *SHADOW(2.4, -4.2))])
 
 S("past_rock", 241, "night", [A("bittu", 2.4, -3.4, -16, "hollowShock", talk=False)],
-  cam([2.4, 1.6, -2.0], [4.4, 3.8, 4.2], push=0.08),
+  cam([2.4, 0.8, -2.6], [4.8, 4.4, 4.0], push=0.08),
   vfx=[props(*ROCK(2.4, -1.8), *SHADOW(2.4, -4.6))], sfx=[{"type": "pop_soft", "at": 0}])
 
 S("one_by_one", 247, "field",
@@ -429,19 +429,19 @@ S("threw_them", 340, "field",
   sound="hit")
 
 S("shadow_stopped", 347, "field", [A("me", 0, -2.0, 10, "blank", talk=False)],
-  cam([-1.0, 2.0, -4.0], [1.8, 4.0, 2.0], push=0.08),
+  cam([-1.0, 0.5, -4.0], [-4.2, 3.2, -0.8], push=0.08),
   vfx=[props(*SHADOW(-1.0, -4.0))], sfx=[{"type": "pop_soft_in", "at": 0}])
 
 S("turned", 351, "field", [A("me", 0, -2.0, 10, "blank", talk=False)],
-  cam([-1.0, 2.0, -3.6], [1.6, 4.0, 1.8], push=0.08),
+  cam([-1.0, 0.5, -3.6], [-4.2, 3.2, -0.4], push=0.08),
   vfx=[props(*SHADOW(-1.0, -3.6, rot=70))], sound="hit")
 
 S("one_step", 355, "field", [A("me", 0, -2.0, 10, "blank", faces=[(358, "worried")])],
-  cam([-1.0, 2.0, -3.2], [1.8, 4.0, 1.6], push=0.08),
+  cam([-1.0, 0.5, -3.2], [-4.2, 3.2, 0.0], push=0.08),
   vfx=[props(*SHADOW(-1.0, -3.2))])
 
 S("another_step", 361, "field", [A("me", 0, -2.0, 10, "worried", talk=False)],
-  cam([-0.8, 2.0, -2.8], [1.8, 4.0, 1.6], push=0.08),
+  cam([-0.8, 0.5, -2.8], [-4.0, 3.2, 0.4], push=0.08),
   vfx=[props(*SHADOW(-0.8, -2.8))])
 
 S("at_my_feet", 363, "field", [A("me", 0, -2.0, 10, "worried", faces=[(369, "bigHappy")])],
