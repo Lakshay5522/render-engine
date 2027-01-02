@@ -6,13 +6,9 @@ on:
   workflow_dispatch:
 
 jobs:
-  render:
+  storyboard:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
-    strategy:
-      fail-fast: false
-      matrix:
-        frames: ["0-716", "717-1433", "1434-2150", "2151-2867"]
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -20,10 +16,10 @@ jobs:
           node-version: "20"
       - name: Install dependencies
         run: npm ci
-      - name: Render frames ${{ matrix.frames }}
-        run: npx remotion render src/index.ts Final out/part-${{ matrix.frames }}.mp4 --props=projects/microwave-castle-hi/final.json --gl=swangle --crf=16 --concurrency=4 --timeout=600000 --frames=${{ matrix.frames }} --muted
-      - name: Upload part
+      - name: Render storyboard frames
+        run: npx remotion render src/index.ts Final out/board --props=projects/shadows-step/storyboard.json --sequence --image-format=jpeg --gl=swangle --concurrency=4 --timeout=300000
+      - name: Upload storyboard frames
         uses: actions/upload-artifact@v4
         with:
-          name: part-${{ matrix.frames }}
-          path: out/part-${{ matrix.frames }}.mp4
+          name: shadows-step-board
+          path: out/board
