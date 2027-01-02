@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        frames: ["1768-2060", "2061-2357"]
+        frames: ["0-716", "717-1433", "1434-2150", "2151-2867"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -21,7 +21,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
       - name: Render frames ${{ matrix.frames }}
-        run: npx remotion render src/index.ts Final out/part-${{ matrix.frames }}.mp4 --props=projects/microwave-castle/final.json --gl=swangle --crf=16 --concurrency=2 --timeout=600000 --frames=${{ matrix.frames }} --muted
+        run: npx remotion render src/index.ts Final out/part-${{ matrix.frames }}.mp4 --props=projects/microwave-castle-hi/final.json --gl=swangle --crf=16 --concurrency=4 --timeout=600000 --frames=${{ matrix.frames }} --muted
       - name: Upload part
         uses: actions/upload-artifact@v4
         with:
